@@ -1,0 +1,1849 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Shar Works – Cybersecurity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fffde8;
+        --ink: #15171a;
+        --forest: #0b4a3f;
+        --lilac: #e9d5ff;
+        --pink: #ff5a7a;
+        --win: #fff;
+        --mute: #4b504d;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #12181a;
+          --ink: #f4f1dc;
+          --win: #1b2326;
+          --mute: #a9b0a8;
+          --lilac: #3b2a52;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #12181a;
+        --ink: #f4f1dc;
+        --win: #1b2326;
+        --mute: #a9b0a8;
+        --lilac: #3b2a52;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      *,
+      *:before,
+      *:after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 1.05rem/1.55 Archivo,
+          Arial,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--pink);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+      .logo {
+        font:
+          900 1.35rem Archivo,
+          sans-serif;
+        text-decoration: none;
+        letter-spacing: -0.03em;
+        border: 2px solid var(--ink);
+        padding: 2px 10px;
+        background: var(--win);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.95rem;
+        padding: 6px 12px;
+        border-radius: 99px;
+      }
+      nav a:hover {
+        background: var(--lilac);
+      }
+      h1,
+      h2 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(3rem, 8.6vw, 7rem);
+      }
+      h1 em {
+        color: var(--mute);
+      }
+      h2 {
+        font-size: clamp(2.3rem, 5vw, 4rem);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+        padding: 40px 0 20px;
+      }
+      .hero p {
+        max-width: 34em;
+        font-size: 1.2rem;
+        margin: 22px 0 28px;
+      }
+      .btn {
+        display: inline-block;
+        font:
+          800 1rem Archivo,
+          sans-serif;
+        background: var(--pink);
+        color: #15171a;
+        border: 2px solid var(--ink);
+        padding: 12px 22px;
+        text-decoration: none;
+        box-shadow: 4px 4px 0 var(--ink);
+        cursor: pointer;
+      }
+      .btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+      .stack {
+        position: relative;
+        height: 380px;
+      }
+      .win {
+        background: var(--win);
+        border: 2px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        background: var(--ink);
+        color: var(--bg);
+        font:
+          700 0.72rem "Space Mono",
+          monospace;
+        padding: 5px 10px;
+      }
+      .stack .win {
+        position: absolute;
+      }
+      .w1 {
+        top: 0;
+        left: 0;
+        width: 82%;
+      }
+      .w2 {
+        bottom: 0;
+        right: 0;
+        width: 70%;
+      }
+      .log {
+        margin: 0;
+        padding: 12px;
+        font:
+          400 0.8rem/1.7 "Space Mono",
+          monospace;
+        color: var(--ink);
+        white-space: pre-wrap;
+      }
+      .ok {
+        color: var(--forest);
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .ok {
+          color: #5ee6a8;
+        }
+      }
+      .bad {
+        color: #d1213f;
+        font-weight: 700;
+      }
+      .w2 .body {
+        padding: 14px;
+        font-weight: 800;
+        font-size: 1.15rem;
+        line-height: 1.25;
+      }
+      .w2 .body small {
+        display: block;
+        font:
+          400 0.75rem "Space Mono",
+          monospace;
+        color: var(--mute);
+        margin-top: 8px;
+      }
+      .curve {
+        margin: 10px -20px 0;
+        overflow: hidden;
+      }
+      .curve svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .band {
+        background: var(--forest);
+        color: #fffde8;
+        padding: 70px 0;
+      }
+      .band h2 {
+        max-width: 14em;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 44px;
+      }
+      .band .win {
+        color: var(--ink);
+        background: #fffde8;
+        box-shadow: 5px 5px 0 #000;
+      }
+      .band .bar {
+        background: #15171a;
+      }
+      .band .win div.b {
+        padding: 18px;
+      }
+      .band h3 {
+        font:
+          900 1.5rem/1.1 Archivo,
+          sans-serif;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+        color: #15171a;
+      }
+      .band p {
+        margin: 0;
+        color: #3b403d;
+      }
+      section.pad {
+        padding: 80px 0;
+      }
+      .team {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+      }
+      .person {
+        border-radius: 40px;
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 20px;
+        border: 2px solid var(--ink);
+        overflow: hidden;
+        position: relative;
+      }
+      .person b {
+        font:
+          900 clamp(1.6rem, 3.2vw, 2.5rem) Archivo,
+          sans-serif;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .person span.i {
+        position: absolute;
+        top: -10px;
+        right: 14px;
+        font:
+          400 8rem/1 "Instrument Serif",
+          serif;
+        opacity: 0.25;
+      }
+      .p1 {
+        background: var(--lilac);
+      }
+      .p2 {
+        background: #ff9a67;
+        color: #15171a;
+      }
+      .p3 {
+        background: #b9e6cf;
+        color: #15171a;
+      }
+      .p4 {
+        background: #dfa8ff;
+        color: #15171a;
+      }
+      .forum {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin-top: 40px;
+        align-items: start;
+      }
+      form.win {
+        padding: 0;
+      }
+      form .f {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+      input,
+      select,
+      textarea {
+        font:
+          500 1rem Archivo,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        border: 2px solid var(--ink);
+        padding: 10px;
+        border-radius: 0;
+        width: 100%;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .note {
+        font:
+          400 0.78rem/1.5 "Space Mono",
+          monospace;
+        color: var(--mute);
+      }
+      #status {
+        font-weight: 800;
+        min-height: 1.4em;
+      }
+      .posts {
+        display: grid;
+        gap: 14px;
+      }
+      .post {
+        padding: 14px;
+        border: 2px solid var(--ink);
+        background: var(--win);
+      }
+      .post h4 {
+        margin: 0 0 4px;
+        font:
+          800 1.05rem Archivo,
+          sans-serif;
+      }
+      .post p {
+        margin: 6px 0 0;
+        white-space: pre-wrap;
+      }
+      .post small {
+        font:
+          400 0.75rem "Space Mono",
+          monospace;
+        color: var(--mute);
+      }
+      .empty {
+        padding: 18px;
+        border: 2px dashed var(--ink);
+        color: var(--mute);
+      }
+      footer {
+        border-top: 2px solid var(--ink);
+        padding: 26px 0 40px;
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .hp {
+        position: absolute;
+        left: -9999px;
+      }
+      @media (max-width: 860px) {
+        .hero,
+        .forum {
+          grid-template-columns: 1fr;
+        }
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .team {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stack {
+          height: 340px;
+        }
+        .person {
+          min-height: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .band ul {
+        margin: 0;
+        padding-left: 1.1em;
+        color: #3b403d;
+      }
+      .band li {
+        margin: 0 0 7px;
+      }
+      .person small {
+        font:
+          700 0.85rem/1.3 Archivo,
+          sans-serif;
+        margin: 8px 0 10px;
+      }
+      .person p {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.45;
+        position: relative;
+      }
+      .btn[disabled] {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn.alt {
+        background: var(--win);
+        color: var(--ink);
+      }
+      .band-actions {
+        margin-top: 40px;
+      }
+      .wide {
+        margin-top: 28px;
+      }
+      .band .wide .b {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .wide p {
+        margin: 0 0 18px;
+      }
+      @media (max-width: 860px) {
+        .band .wide .b {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+      }
+      .band .btn {
+        border-color: #000;
+        box-shadow: 4px 4px 0 #000;
+      }
+      .band .btn:hover {
+        box-shadow: 2px 2px 0 #000;
+      }
+      .band .btn.alt {
+        background: #fffde8;
+        color: #15171a;
+      }
+      .win > .f {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+      .stats span {
+        line-height: 1.4;
+      }
+      .btn.sm {
+        padding: 6px 14px;
+        font-size: 0.88rem;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      dialog {
+        border: 0;
+        padding: 0;
+        background: none;
+        color: var(--ink);
+        width: min(92vw, 420px);
+      }
+      dialog::backdrop {
+        background: rgba(21, 23, 26, 0.6);
+      }
+      dialog .f .btn {
+        width: 100%;
+      }
+      .dg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 32px;
+        align-items: start;
+      }
+      .lo {
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stats div {
+        border: 2px solid var(--ink);
+        padding: 10px;
+      }
+      .stats b {
+        display: block;
+        font:
+          900 1.8rem/1 Archivo,
+          sans-serif;
+      }
+      .stats span {
+        font:
+          400 0.72rem "Space Mono",
+          monospace;
+        color: var(--mute);
+      }
+      details summary {
+        font-weight: 800;
+        cursor: pointer;
+        margin-bottom: 8px;
+      }
+      details textarea {
+        font:
+          400 0.75rem/1.4 "Space Mono",
+          monospace;
+        min-height: 0;
+        margin: 8px 0;
+      }
+      .chk {
+        list-style: none;
+        margin: 0;
+        padding: 6px 18px;
+      }
+      .chk li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--mute);
+      }
+      .chk li:last-child {
+        border: 0;
+      }
+      .chk i {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--ink);
+        flex: none;
+      }
+      .chk span {
+        flex: 1;
+        font-weight: 800;
+      }
+      .chk em {
+        font:
+          400 0.75rem "Space Mono",
+          monospace;
+        color: var(--mute);
+        font-style: normal;
+      }
+      #status {
+        min-height: 0;
+      }
+      #status:empty {
+        margin-top: -14px;
+      }
+      @media (max-width: 860px) {
+        header {
+          gap: 12px;
+        }
+        .logo {
+          white-space: nowrap;
+          font-size: 1.05rem;
+          flex: none;
+        }
+        nav {
+          gap: 0;
+          justify-content: flex-end;
+          flex-wrap: nowrap;
+        }
+        nav a {
+          padding: 6px 5px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .hero {
+          gap: 28px;
+          padding: 24px 0 8px;
+        }
+        .hero p {
+          margin: 18px 0 24px;
+        }
+        .stack {
+          height: auto;
+          display: grid;
+          gap: 18px;
+          padding-right: 6px;
+        }
+        .stack .win {
+          position: static;
+          width: auto;
+        }
+        .w2 {
+          margin-left: 14%;
+        }
+        .log {
+          font-size: 0.72rem;
+          white-space: pre;
+        }
+        .curve {
+          margin-top: 28px;
+        }
+        .curve svg {
+          width: 260%;
+          max-width: none;
+        }
+        .band {
+          padding: 52px 0;
+        }
+        .cols {
+          margin-top: 30px;
+          gap: 24px;
+        }
+        section.pad {
+          padding: 52px 0;
+        }
+        #forum.pad {
+          padding-top: 0;
+        }
+        .team {
+          margin-top: 28px;
+        }
+        .forum {
+          margin-top: 28px;
+          gap: 28px;
+        }
+        footer {
+          padding: 22px 0 32px;
+          gap: 10px;
+        }
+      }
+      @media (max-width: 860px) {
+        .dg {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .hide-sm {
+          display: none;
+        }
+        .team {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .person {
+          border-radius: 32px;
+          padding: 22px;
+        }
+        .person b,
+        .person small {
+          padding-right: 72px;
+        }
+        .person span.i {
+          font-size: 5.5rem;
+          top: -6px;
+          right: 16px;
+          opacity: 0.2;
+        }
+        .person p {
+          margin-top: 2px;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1,
+      h2,
+      h3,
+      .person b {
+        overflow-wrap: break-word;
+        hyphens: auto;
+      }
+      .hero > div {
+        min-width: 0;
+      }
+      html[lang="de"] h1 {
+        font-size: clamp(2.1rem, 6.6vw, 5.6rem);
+      }
+      html[lang="sr"] h1 {
+        font-size: clamp(2.4rem, 7vw, 6rem);
+      }
+      #lang {
+        width: auto;
+        padding: 3px 4px;
+        font-size: 0.8rem;
+        margin-left: 6px;
+        border-width: 2px;
+      }
+      .btn.danger {
+        background: #d1213f;
+        color: #fff;
+      }
+      .sh {
+        margin: 0;
+        font:
+          900 1.25rem Archivo,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .ac {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 16px;
+        margin: 0;
+      }
+      .ac dt {
+        font-weight: 800;
+      }
+      .ac dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .flash {
+        margin: 10px auto;
+        width: min(1080px, calc(100% - 40px));
+        padding: 12px 16px;
+        border: 2px solid var(--ink);
+        background: var(--lilac);
+        font-weight: 800;
+      }
+      dialog {
+        max-height: 92vh;
+        overflow: auto;
+      }
+    </style>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="#top">Shar Works</a>
+        <nav aria-label="Main">
+          <a href="#what" class="hide-sm">What we do</a>
+          <a href="#team" class="hide-sm">Team</a>
+          <a href="#forum">Forum</a>
+          <button class="btn sm" id="loginBtn" type="button">Login</button>
+          <select id="lang" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="sr">SR</option>
+            <option value="de">DE</option>
+          </select>
+        </nav>
+      </header>
+
+      <div id="flash" class="flash" role="status" hidden></div>
+      <main id="top">
+        <div class="hero">
+          <div>
+            <h1>
+              Secure your company with <em>practical, layered</em> cybersecurity
+              protection.
+            </h1>
+            <p>
+              Shar Works is a developing cybersecurity team. We help
+              organizations see where their network, devices and accounts are
+              exposed, and we explain in plain language what to fix first.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#forum">Ask us a question</a>
+              <a class="btn alt" href="#what">Our services</a>
+              <a class="btn alt" href="#team">Meet the team</a>
+              <button class="btn alt" type="button" data-connect>
+                Connect your URL
+              </button>
+            </div>
+          </div>
+          <div class="stack" aria-hidden="true">
+            <div class="win w1">
+              <div class="bar">
+                <span>perimeter-scan.log</span><span>sample</span>
+              </div>
+              <pre
+                class="log"
+              >checking open ports ...... <span class="bad">2 exposed</span>
+checking admin logins ..... <span class="bad">no 2FA</span>
+checking backups .......... <span class="ok">ok</span>
+checking patch level ...... <span class="bad">3 behind</span>
+checking mail filtering ... <span class="ok">ok</span></pre>
+            </div>
+            <div class="win w2">
+              <div class="bar"><span>report.txt</span><span>sample</span></div>
+              <div class="body">
+                Fix list ready. Most important first.<small
+                  >Illustration only, not real client data.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div class="curve" aria-hidden="true">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path id="cp" d="M0 70 C300 10 600 130 1200 40" fill="none" />
+          <text
+            font-family="Archivo,sans-serif"
+            font-weight="800"
+            font-size="26"
+            fill="currentColor"
+          >
+            <textPath href="#cp">
+              Adem, Edin, Emir and Ema: four people, one goal, clear security
+              advice. Adem, Edin, Emir and Ema: four people, one goal, clear
+              security advice.
+              <animate
+                attributeName="startOffset"
+                from="40"
+                to="-580"
+                dur="30s"
+                repeatCount="indefinite"
+              />
+            </textPath>
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <section class="band" id="what">
+      <div class="wrap">
+        <h2>What we do</h2>
+        <div class="cols">
+          <div class="win">
+            <div class="bar"><span>network.exe</span></div>
+            <div class="b">
+              <h3>Network protection</h3>
+              <ul>
+                <li>Network security assessments</li>
+                <li>Port and service exposure checks</li>
+                <li>Firewall configuration and security recommendations</li>
+                <li>
+                  DDoS protection strategies and mitigation guidance (we advise;
+                  we do not run our own mitigation infrastructure)
+                </li>
+                <li>
+                  Finding vulnerabilities in publicly accessible infrastructure
+                </li>
+                <li>Network monitoring recommendations</li>
+              </ul>
+            </div>
+          </div>
+          <div class="win">
+            <div class="bar"><span>devices.exe</span></div>
+            <div class="b">
+              <h3>Device and account protection</h3>
+              <ul>
+                <li>Endpoint security for computers and mobile devices</li>
+                <li>Account security assessments</li>
+                <li>Multi-factor authentication (MFA)</li>
+                <li>Password security and access management</li>
+                <li>Software updates and vulnerability management</li>
+              </ul>
+            </div>
+          </div>
+          <div class="win">
+            <div class="bar"><span>response.exe</span></div>
+            <div class="b">
+              <h3>Incident response</h3>
+              <ul>
+                <li>Security incident assessment</li>
+                <li>Initial investigation and analysis</li>
+                <li>Identifying potential compromises</li>
+                <li>Incident response planning</li>
+                <li>Recovery recommendations</li>
+                <li>Improving your security after an incident</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="win wide">
+          <div class="bar"><span>admin-panel.exe</span></div>
+          <div class="b">
+            <div>
+              <h3>Admin panel security review</h3>
+              <p>
+                The admin panel is the most valuable way into your website or
+                app, so it is the first place an attacker looks. We check how
+                well yours is protected and give you a prioritized list of what
+                to change.
+              </p>
+              <a
+                class="btn"
+                href="#forum"
+                data-topic="Admin panel security review"
+                >Get your admin panel reviewed</a
+              >
+            </div>
+            <ul>
+              <li>
+                Whether the admin login can be reached from the public internet
+              </li>
+              <li>
+                Login protection: multi-factor authentication, password rules,
+                lockout and rate limiting
+              </li>
+              <li>Roles and permissions: who can do what</li>
+              <li>Session handling and logout behaviour</li>
+              <li>Default or weak credentials and outdated admin software</li>
+              <li>Recommendations for logging admin actions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions band-actions">
+          <a class="btn" href="#forum" data-topic="Request a security check"
+            >Request a security check</a
+          >
+          <a class="btn alt" href="#team">Meet the team</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="pad" id="team">
+        <h2>The team</h2>
+        <div class="team">
+          <div class="person p1">
+            <span class="i">A</span><b>Adem</b
+            ><small>Aspiring web and software developer</small>
+            <p>
+              Learning web and software development, with a focus on building
+              websites and software applications.
+            </p>
+          </div>
+          <div class="person p2">
+            <span class="i">E</span><b>Edin</b
+            ><small>Cybersecurity and software developer</small>
+            <p>
+              Works in Python and C++ and is interested in networking, Linux,
+              infrastructure and security. Builds technical projects and keeps
+              expanding his cybersecurity knowledge.
+            </p>
+          </div>
+          <div class="person p3">
+            <span class="i">E</span><b>Emir</b
+            ><small>Hardware and software developer in training</small>
+            <p>
+              Learning hardware and software development, with an interest in
+              computer systems, electronics and software.
+            </p>
+          </div>
+          <div class="person p4">
+            <span class="i">E</span><b>Ema</b
+            ><small>Software engineer, operations and client support</small>
+            <p>
+              Holds a degree in Software Engineering and has experience in
+              business management and customer support. Brings software
+              knowledge, organization and client communication to the team.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pad" id="dash" hidden>
+        <h2>Your dashboard</h2>
+        <div class="dg">
+          <div class="win">
+            <div class="bar">
+              <span>connect-url.form</span
+              ><button class="lo" id="logout" type="button">Log out</button>
+            </div>
+            <form class="f" id="siteForm" novalidate>
+              <label
+                >Website or app URL<input
+                  name="url"
+                  type="url"
+                  placeholder="https://example.com"
+                  required
+              /></label>
+              <button class="btn" type="submit">Connect URL</button>
+              <div id="siteSt" role="status"></div>
+            </form>
+          </div>
+          <div class="win">
+            <div class="bar">
+              <span>admin-panel</span><span id="who"></span>
+            </div>
+            <div class="f">
+              <label>Connected site<select id="siteSel"></select></label>
+              <div class="stats">
+                <div><b id="sTotal">-</b><span>total visits</span></div>
+                <div><b id="s7">-</b><span>last 7 days</span></div>
+                <div><b id="sToday">-</b><span>today</span></div>
+              </div>
+              <details>
+                <summary>Install the visit counter</summary>
+                <p class="note">
+                  Paste this before the closing body tag of your site. Visits
+                  are counted only after it is installed.
+                </p>
+                <textarea id="snip" readonly rows="6"></textarea>
+                <button class="btn alt sm" id="copy" type="button">
+                  Copy snippet
+                </button>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="win" style="margin-top: 28px">
+          <div class="bar">
+            <span>security-checklist</span><span>placeholder</span>
+          </div>
+          <ul class="chk">
+            <li><i></i><span>DDoS protection</span><em>Not scanned yet</em></li>
+            <li>
+              <i></i><span>Two-factor authentication (2FA)</span
+              ><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>SQL injection protection</span
+              ><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>Cross-site scripting (XSS) protection</span
+              ><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>HTTPS and certificate</span><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>Login rate limiting</span><em>Not scanned yet</em>
+            </li>
+          </ul>
+          <div class="note" style="padding: 0 18px 16px">
+            This checklist is a placeholder. No scan runs yet, and nothing here
+            changes your site.
+          </div>
+        </div>
+        <div class="win" id="settings" style="margin-top: 28px">
+          <div class="bar"><span>settings / account</span></div>
+          <div class="f">
+            <h3 class="sh">Account</h3>
+            <dl class="ac">
+              <dt>Email</dt>
+              <dd id="acEmail"></dd>
+              <dt>Sign-in method</dt>
+              <dd id="acProv"></dd>
+              <dt>Email status</dt>
+              <dd id="acVer"></dd>
+              <dt>Member since</dt>
+              <dd id="acJoined"></dd>
+            </dl>
+            <h3 class="sh">Delete account</h3>
+            <p style="margin: 0">
+              Permanently delete your account and everything connected to it.
+              This cannot be undone.
+            </p>
+            <button class="btn danger" type="button" id="delOpen">
+              Delete account
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pad" id="forum" style="padding-top: 0">
+        <h2>Forum</h2>
+        <p style="max-width: 34em">
+          Ask a security question or start a discussion. Your message is sent to
+          our team by email, and we reply to the address you give.
+        </p>
+        <div class="forum">
+          <form class="win" id="f" novalidate>
+            <div class="bar"><span>new-post.form</span></div>
+            <div class="f">
+              <label
+                >Name<input name="name" required autocomplete="name"
+              /></label>
+              <label
+                >Your email<input
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+              /></label>
+              <label
+                >Topic<select name="topic">
+                  <option>Question</option>
+                  <option>Suspicious email or link</option>
+                  <option>Request a security check</option>
+                  <option>Admin panel security review</option>
+                  <option>Something else</option>
+                </select></label
+              >
+              <label
+                >Message<textarea name="message" required></textarea>
+              </label>
+              <input
+                type="checkbox"
+                class="hp"
+                name="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+              <button class="btn" type="submit">Send post</button>
+              <div id="status" role="status"></div>
+              <div class="note">
+                Please do not post passwords or private company data.
+              </div>
+            </div>
+          </form>
+          <div>
+            <div class="note" style="margin-bottom: 10px">
+              Posts you sent from this browser:
+            </div>
+            <div class="posts" id="posts"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <footer>
+        <span><b>Shar Works</b> · Adem, Edin, Emir, Ema</span
+        ><a href="mailto:edintahiri.2013@gmail.com"
+          >edintahiri.2013@gmail.com</a
+        >
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var ACCESS_KEY = (window.SHAR_CONFIG || {}).web3formsKey || "",
+          KEY = "sw-posts",
+          f = document.getElementById("f"),
+          st = document.getElementById("status"),
+          box = document.getElementById("posts");
+        function load() {
+          try {
+            return JSON.parse(localStorage.getItem(KEY) || "[]");
+          } catch (e) {
+            return [];
+          }
+        }
+        function save(a) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(a));
+          } catch (e) {}
+        }
+        function esc(s) {
+          return s.replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+          });
+        }
+        function render() {
+          var a = load();
+          if (!a.length) {
+            box.innerHTML =
+              '<div class="empty">No posts yet. Send the first one.</div>';
+            return;
+          }
+          box.innerHTML = a
+            .map(function (p) {
+              return (
+                '<div class="post"><h4>' +
+                esc(p.topic) +
+                "</h4><small>" +
+                esc(p.name) +
+                " · " +
+                esc(p.date) +
+                "</small><p>" +
+                esc(p.message) +
+                "</p></div>"
+              );
+            })
+            .join("");
+        }
+        render();
+        document.querySelectorAll("[data-topic]").forEach(function (a) {
+          a.addEventListener("click", function () {
+            f.elements.topic.value = a.getAttribute("data-topic");
+          });
+        });
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var d = Object.fromEntries(new FormData(f).entries());
+          if (d.botcheck) {
+            return;
+          }
+          if (
+            !d.name.trim() ||
+            !/^\S+@\S+\.\S+$/.test(d.email) ||
+            !d.message.trim()
+          ) {
+            st.textContent = "Fill in your name, a valid email and a message.";
+            return;
+          }
+          var btn = f.querySelector("button[type=submit]");
+          if (!ACCESS_KEY) {
+            st.textContent =
+              "The forum is not set up yet: the Web3Forms key is missing from config.js.";
+            return;
+          }
+          st.textContent = "Sending ...";
+          btn.disabled = true;
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              access_key: ACCESS_KEY,
+              name: d.name,
+              email: d.email,
+              topic: d.topic,
+              message: d.message,
+              subject: "Shar Works Forum: " + d.topic,
+              from_name: "Shar Works Forum",
+              botcheck: false,
+            }),
+          })
+            .then(function (r) {
+              return r.json().then(function (j) {
+                return { ok: r.ok && j.success, msg: j.message };
+              });
+            })
+            .then(function (res) {
+              if (!res.ok) {
+                throw new Error(res.msg || "The server rejected the message.");
+              }
+              st.textContent = "Sent. We will reply by email.";
+              var a = load();
+              a.unshift({
+                name: d.name,
+                topic: d.topic,
+                message: d.message,
+                date: new Date().toLocaleString(),
+              });
+              save(a);
+              render();
+              f.reset();
+            })
+            .catch(function (err) {
+              st.textContent =
+                "Your message was not sent. " +
+                (err && err.message && err.name !== "TypeError"
+                  ? err.message + " "
+                  : "Check your connection. ") +
+                "Please try again.";
+            })
+            .then(function () {
+              btn.disabled = false;
+            });
+        });
+      })();
+    </script>
+    <dialog id="authDlg" aria-labelledby="authT">
+      <form class="win" id="authForm" novalidate>
+        <div class="bar"><span id="authT">login.form</span></div>
+        <div class="f">
+          <button class="btn alt" type="button" id="oGoogle">
+            Continue with Google
+          </button>
+          <button class="btn alt" type="button" id="oGithub">
+            Continue with GitHub
+          </button>
+          <div class="note" style="text-align: center">or</div>
+          <label
+            >Email<input
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+          /></label>
+          <label
+            >Password (8+ characters)<input
+              name="password"
+              type="password"
+              required
+              minlength="8"
+              autocomplete="current-password"
+          /></label>
+          <button class="btn" type="submit">Log in</button>
+          <button class="btn alt" type="button" id="signup">
+            Create account
+          </button>
+          <button class="btn alt" type="button" id="authClose">Cancel</button>
+          <div id="authSt" role="status"></div>
+        </div>
+      </form>
+      <div class="win" id="verifyBox" hidden>
+        <div class="bar"><span>verify-email</span></div>
+        <div class="f">
+          <div id="vSt" role="status"></div>
+          <label
+            >Email<input id="vEmail" type="email" autocomplete="email"
+          /></label>
+          <button class="btn" type="button" id="vResend">
+            Resend confirmation email
+          </button>
+          <button class="btn alt" type="button" id="vBack">
+            Back to login
+          </button>
+          <button class="btn alt" type="button" id="vSignOut" hidden>
+            Sign out
+          </button>
+          <div id="vMsg" role="status"></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="delDlg" aria-labelledby="delT">
+      <form class="win" id="delForm" novalidate>
+        <div class="bar"><span id="delT">delete-account.form</span></div>
+        <div class="f">
+          <p style="margin: 0">
+            This permanently deletes your account, your connected sites and
+            their visit data. It cannot be undone.
+          </p>
+          <label id="delPwRow"
+            >Confirm your password<input
+              id="delPw"
+              type="password"
+              autocomplete="current-password"
+          /></label>
+          <div id="delOAuthRow" hidden>
+            <p style="margin: 0 0 10px">
+              You signed in with a provider. Verify your identity again before
+              deleting:
+            </p>
+            <button class="btn alt" type="button" id="delReauth">
+              Verify again
+            </button>
+          </div>
+          <label
+            >Type DELETE to confirm<input id="delConfirm" autocomplete="off"
+          /></label>
+          <button class="btn danger" type="submit" id="delGo">
+            Delete my account permanently
+          </button>
+          <button class="btn alt" type="button" id="delCancel">Cancel</button>
+          <div id="delSt" role="status"></div>
+        </div>
+      </form>
+    </dialog>
+    <script src="i18n.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+    <script>
+      (function () {
+        var CFG = window.SHAR_CONFIG || {},
+          SUPABASE_URL = CFG.supabaseUrl || "",
+          SUPABASE_ANON_KEY = CFG.supabaseKey || "";
+        var $ = function (i) {
+          return document.getElementById(i);
+        };
+        var ok = SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase;
+        var sb = ok
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+          : null;
+        var dlg = $("authDlg"),
+          authSt = $("authSt"),
+          sites = [],
+          user = null;
+        function openLogin(msg) {
+          hideVerify();
+          authSt.textContent = !sb
+            ? "Login is not set up yet: the Supabase URL and key are missing from config.js."
+            : msg || "";
+          dlg.showModal();
+        }
+        function goDash() {
+          $("dash").scrollIntoView({ behavior: "smooth" });
+        }
+        $("loginBtn").addEventListener("click", function () {
+          user && user.email_confirmed_at ? goDash() : openLogin();
+        });
+        document.querySelectorAll("[data-connect]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (!user) return openLogin("Log in to connect your URL.");
+            goDash();
+            $("siteForm").elements.url.focus();
+          });
+        });
+        $("authClose").addEventListener("click", function () {
+          dlg.close();
+        });
+        function creds() {
+          var e = $("authForm").elements,
+            em = e.email.value.trim(),
+            pw = e.password.value;
+          if (!/^\S+@\S+\.\S+$/.test(em) || pw.length < 8) {
+            authSt.textContent =
+              "Enter a valid email and a password of 8 or more characters.";
+            return null;
+          }
+          return { email: em, password: pw };
+        }
+        $("authForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!sb) return openLogin();
+          var c = creds();
+          if (!c) return;
+          authSt.textContent = "Logging in ...";
+          sb.auth
+            .signInWithPassword(c)
+            .then(function (r) {
+              if (r.error) {
+                if (/confirm/i.test(r.error.message)) {
+                  showVerify(c.email, "login");
+                  return;
+                }
+                authSt.textContent = "Could not log in: " + r.error.message;
+                return;
+              }
+              $("authForm").reset();
+              authSt.textContent = "";
+              dlg.close();
+            })
+            .catch(function () {
+              authSt.textContent =
+                "Could not reach the server. Check your connection.";
+            });
+        });
+        $("signup").addEventListener("click", function () {
+          if (!sb) return openLogin();
+          var c = creds();
+          if (!c) return;
+          authSt.textContent = "Creating account ...";
+          sb.auth
+            .signUp({
+              email: c.email,
+              password: c.password,
+              options: { emailRedirectTo: redirectUrl() },
+            })
+            .then(function (r) {
+              if (r.error) {
+                authSt.textContent =
+                  "Could not create account: " + r.error.message;
+                return;
+              }
+              if (r.data.session) {
+                $("authForm").reset();
+                authSt.textContent = "";
+                dlg.close();
+              } else showVerify(c.email, "signup");
+            })
+            .catch(function () {
+              authSt.textContent =
+                "Could not reach the server. Check your connection.";
+            });
+        });
+        $("logout").addEventListener("click", function () {
+          sb.auth.signOut();
+        });
+        function setUser(u) {
+          user = u;
+          var okU = u && u.email_confirmed_at;
+          $("dash").hidden = !okU;
+          if (u && !okU) showVerify(u.email, "session");
+          $("loginBtn").textContent = okU ? "Dashboard" : "Login";
+          $("who").textContent = u ? u.email : "";
+          if (okU) {
+            loadSites();
+            updateAccount(u);
+          } else sites = [];
+        }
+        function loadSites(selectId) {
+          sb.from("sw_sites")
+            .select("id,url")
+            .order("created_at", { ascending: false })
+            .then(function (r) {
+              var sel = $("siteSel");
+              sel.innerHTML = "";
+              sites = r.data || [];
+              if (r.error) {
+                $("siteSt").textContent =
+                  "Could not load your sites: " + r.error.message;
+              }
+              if (!sites.length) {
+                var o = document.createElement("option");
+                o.textContent = "No site connected yet";
+                o.value = "";
+                sel.appendChild(o);
+              }
+              sites.forEach(function (s) {
+                var o = document.createElement("option");
+                o.value = s.id;
+                o.textContent = s.url;
+                sel.appendChild(o);
+              });
+              if (selectId) sel.value = selectId;
+              showSite();
+            });
+        }
+        function showSite() {
+          var id = $("siteSel").value,
+            ids = ["sTotal", "s7", "sToday"];
+          ids.forEach(function (i) {
+            $(i).textContent = "-";
+          });
+          $("snip").value = id
+            ? '<script>fetch("' +
+              SUPABASE_URL +
+              '/rest/v1/sw_visits",{method:"POST",headers:{apikey:"' +
+              SUPABASE_ANON_KEY +
+              '","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({site_id:"' +
+              id +
+              '",path:location.pathname}),keepalive:true}).catch(function(){});<\/script>'
+            : "Connect a URL first.";
+          if (!id) return;
+          var now = new Date(),
+            day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          [
+            ["sTotal", null],
+            ["s7", new Date(now - 7 * 864e5)],
+            ["sToday", day],
+          ].forEach(function (x) {
+            var q = sb
+              .from("sw_visits")
+              .select("id", { count: "exact", head: true })
+              .eq("site_id", id);
+            if (x[1]) q = q.gte("created_at", x[1].toISOString());
+            q.then(function (r) {
+              $(x[0]).textContent = r.error ? "?" : r.count;
+            });
+          });
+        }
+        $("siteSel").addEventListener("change", showSite);
+        $("copy").addEventListener("click", function () {
+          var t = $("snip");
+          t.select();
+          (navigator.clipboard
+            ? navigator.clipboard.writeText(t.value)
+            : Promise.reject()
+          ).then(
+            function () {
+              $("copy").textContent = "Copied";
+            },
+            function () {
+              document.execCommand("copy");
+            },
+          );
+        });
+        $("siteForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var st = $("siteSt"),
+            u = this.elements.url.value.trim();
+          if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)) {
+            st.textContent =
+              "Enter a full URL that starts with http:// or https://.";
+            return;
+          }
+          st.textContent = "Connecting ...";
+          sb.from("sw_sites")
+            .insert({ url: u })
+            .select("id")
+            .single()
+            .then(function (r) {
+              if (r.error) {
+                st.textContent =
+                  "Could not connect the URL: " + r.error.message;
+                return;
+              }
+              st.textContent =
+                "Connected. Install the visit counter to start counting.";
+              $("siteForm").reset();
+              loadSites(r.data.id);
+            });
+        });
+        function redirectUrl() {
+          return location.origin + location.pathname;
+        }
+        function flash(m) {
+          var f = $("flash");
+          f.textContent = m;
+          f.hidden = false;
+          window.scrollTo(0, 0);
+        }
+        var vBox = $("verifyBox"),
+          vSt = $("vSt"),
+          vMsg = $("vMsg");
+        function hideVerify() {
+          vBox.hidden = true;
+          $("authForm").hidden = false;
+        }
+        function showVerify(email, mode) {
+          $("authForm").hidden = true;
+          vBox.hidden = false;
+          vMsg.textContent = "";
+          $("vEmail").value = email || "";
+          $("vSignOut").hidden = mode !== "session";
+          vSt.textContent =
+            mode === "login"
+              ? "Your email address is not confirmed yet. Check your inbox (and spam folder) or request a new email."
+              : mode === "session"
+                ? "Please confirm your email address to use the dashboard."
+                : mode === "expired"
+                  ? "This confirmation link has expired or is invalid. Enter your email to get a new one."
+                  : "Account created. We sent a confirmation link to your email. Open it to finish signing up.";
+          if (!dlg.open) dlg.showModal();
+        }
+        $("vBack").addEventListener("click", hideVerify);
+        $("vSignOut").addEventListener("click", function () {
+          sb.auth.signOut().then(function () {
+            hideVerify();
+            dlg.close();
+          });
+        });
+        $("vResend").addEventListener("click", function () {
+          var em = $("vEmail").value.trim();
+          if (!sb) return;
+          if (!/^\S+@\S+\.\S+$/.test(em)) {
+            vMsg.textContent = "Enter a valid email address.";
+            return;
+          }
+          vMsg.textContent = "Sending ...";
+          sb.auth
+            .resend({
+              type: "signup",
+              email: em,
+              options: { emailRedirectTo: redirectUrl() },
+            })
+            .then(function (r) {
+              vMsg.textContent = r.error
+                ? "Could not send the email: " + r.error.message
+                : "Confirmation email sent. Check your inbox.";
+            })
+            .catch(function () {
+              vMsg.textContent =
+                "Could not reach the server. Check your connection.";
+            });
+        });
+        function oauth(provider) {
+          if (!sb) return openLogin();
+          authSt.textContent = "Redirecting ...";
+          sb.auth
+            .signInWithOAuth({
+              provider: provider,
+              options: { redirectTo: redirectUrl() },
+            })
+            .then(function (r) {
+              if (r.error)
+                authSt.textContent = "Could not sign in: " + r.error.message;
+            })
+            .catch(function () {
+              authSt.textContent =
+                "Could not reach the server. Check your connection.";
+            });
+        }
+        $("oGoogle").addEventListener("click", function () {
+          oauth("google");
+        });
+        $("oGithub").addEventListener("click", function () {
+          oauth("github");
+        });
+        function provider() {
+          return (
+            (user && user.app_metadata && user.app_metadata.provider) || "email"
+          );
+        }
+        function updateAccount(u) {
+          var pv = (u.app_metadata && u.app_metadata.provider) || "email";
+          $("acEmail").textContent = u.email || "";
+          $("acProv").textContent =
+            pv === "email"
+              ? "Email and password"
+              : pv === "github"
+                ? "GitHub"
+                : pv.charAt(0).toUpperCase() + pv.slice(1);
+          $("acVer").textContent = u.email_confirmed_at
+            ? "Verified"
+            : "Not verified";
+          $("acJoined").textContent = u.created_at
+            ? new Date(u.created_at).toLocaleDateString()
+            : "";
+        }
+        var delDlg = $("delDlg"),
+          delSt = $("delSt");
+        function openDelete() {
+          $("delForm").reset();
+          delSt.textContent = "";
+          $("delPwRow").hidden = provider() !== "email";
+          $("delOAuthRow").hidden = provider() === "email";
+          delDlg.showModal();
+        }
+        $("delOpen").addEventListener("click", openDelete);
+        $("delCancel").addEventListener("click", function () {
+          delDlg.close();
+        });
+        $("delReauth").addEventListener("click", function () {
+          try {
+            sessionStorage.setItem("sw-del", "1");
+          } catch (e) {}
+          oauth(provider());
+        });
+        function doDelete(session) {
+          var go = $("delGo");
+          go.disabled = true;
+          delSt.textContent = "Deleting ...";
+          fetch("/api/delete-account", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + session.access_token },
+          })
+            .then(function (r) {
+              return r
+                .json()
+                .catch(function () {
+                  return {};
+                })
+                .then(function (j) {
+                  return { ok: r.ok, status: r.status, j: j };
+                });
+            })
+            .then(function (x) {
+              if (!x.ok) {
+                go.disabled = false;
+                delSt.textContent =
+                  x.j.error === "reauth_required"
+                    ? "For your security, please verify your identity again."
+                    : "Could not delete the account. " +
+                      (x.status === 404
+                        ? "The deletion service is not available here."
+                        : "Please try again.");
+                return;
+              }
+              return sb.auth.signOut({ scope: "local" }).then(function () {
+                go.disabled = false;
+                delDlg.close();
+                setUser(null);
+                flash("Your account was deleted permanently.");
+              });
+            })
+            .catch(function () {
+              go.disabled = false;
+              delSt.textContent =
+                "Could not reach the server. Check your connection.";
+            });
+        }
+        $("delForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!sb || !user) return;
+          if ($("delConfirm").value.trim() !== "DELETE") {
+            delSt.textContent = "Type DELETE to confirm.";
+            return;
+          }
+          if (provider() !== "email") {
+            sb.auth.getSession().then(function (r) {
+              if (r.data.session) doDelete(r.data.session);
+            });
+            return;
+          }
+          var pw = $("delPw").value;
+          if (!pw) {
+            delSt.textContent = "Enter your password.";
+            return;
+          }
+          delSt.textContent = "Verifying ...";
+          sb.auth
+            .signInWithPassword({ email: user.email, password: pw })
+            .then(function (r) {
+              if (r.error || !r.data.session) {
+                delSt.textContent = "The password is incorrect.";
+                return;
+              }
+              doDelete(r.data.session);
+            })
+            .catch(function () {
+              delSt.textContent =
+                "Could not reach the server. Check your connection.";
+            });
+        });
+        function urlError() {
+          var q = new URLSearchParams(location.search),
+            h = new URLSearchParams(location.hash.slice(1));
+          var d = h.get("error_description") || q.get("error_description");
+          if (!d) return;
+          var code =
+            h.get("error_code") ||
+            q.get("error_code") ||
+            h.get("error") ||
+            q.get("error") ||
+            "";
+          history.replaceState(null, "", location.pathname);
+          if (/expired|otp|invalid/i.test(code + " " + d))
+            showVerify("", "expired");
+          else openLogin("Sign-in was cancelled or denied.");
+        }
+        if (sb) {
+          urlError();
+          sb.auth.getSession().then(function (r) {
+            setUser(r.data.session && r.data.session.user);
+            var fl = null;
+            try {
+              fl = sessionStorage.getItem("sw-del");
+              sessionStorage.removeItem("sw-del");
+            } catch (e) {}
+            if (fl && r.data.session) setTimeout(openDelete, 300);
+          });
+
+          sb.auth.onAuthStateChange(function (_e, session) {
+            setUser(session && session.user);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
