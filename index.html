@@ -713,6 +713,7 @@
           margin-top: 2px;
         }
       }
+<<<<<<< HEAD
       [hidden] {
         display: none !important;
       }
@@ -775,6 +776,8 @@
         max-height: 92vh;
         overflow: auto;
       }
+=======
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
     </style>
     <script src="config.js"></script>
   </head>
@@ -787,6 +790,7 @@
           <a href="#team" class="hide-sm">Team</a>
           <a href="#forum">Forum</a>
           <button class="btn sm" id="loginBtn" type="button">Login</button>
+<<<<<<< HEAD
           <select id="lang" aria-label="Language">
             <option value="en">EN</option>
             <option value="sr">SR</option>
@@ -796,6 +800,11 @@
       </header>
 
       <div id="flash" class="flash" role="status" hidden></div>
+=======
+        </nav>
+      </header>
+
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
       <main id="top">
         <div class="hero">
           <div>
@@ -1077,6 +1086,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             changes your site.
           </div>
         </div>
+<<<<<<< HEAD
         <div class="win" id="settings" style="margin-top: 28px">
           <div class="bar"><span>settings / account</span></div>
           <div class="f">
@@ -1101,6 +1111,8 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             </button>
           </div>
         </div>
+=======
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
       </section>
 
       <section class="pad" id="forum" style="padding-top: 0">
@@ -1300,6 +1312,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
       <form class="win" id="authForm" novalidate>
         <div class="bar"><span id="authT">login.form</span></div>
         <div class="f">
+<<<<<<< HEAD
           <button class="btn alt" type="button" id="oGoogle">
             Continue with Google
           </button>
@@ -1307,6 +1320,8 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             Continue with GitHub
           </button>
           <div class="note" style="text-align: center">or</div>
+=======
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
           <label
             >Email<input
               name="email"
@@ -1330,6 +1345,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
           <div id="authSt" role="status"></div>
         </div>
       </form>
+<<<<<<< HEAD
       <div class="win" id="verifyBox" hidden>
         <div class="bar"><span>verify-email</span></div>
         <div class="f">
@@ -1386,6 +1402,9 @@ checking mail filtering ... <span class="ok">ok</span></pre>
     </dialog>
     <script src="i18n.js"></script>
 
+=======
+    </dialog>
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
     <script>
       (function () {
@@ -1404,7 +1423,10 @@ checking mail filtering ... <span class="ok">ok</span></pre>
           sites = [],
           user = null;
         function openLogin(msg) {
+<<<<<<< HEAD
           hideVerify();
+=======
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
           authSt.textContent = !sb
             ? "Login is not set up yet: the Supabase URL and key are missing from config.js."
             : msg || "";
@@ -1414,7 +1436,11 @@ checking mail filtering ... <span class="ok">ok</span></pre>
           $("dash").scrollIntoView({ behavior: "smooth" });
         }
         $("loginBtn").addEventListener("click", function () {
+<<<<<<< HEAD
           user && user.email_confirmed_at ? goDash() : openLogin();
+=======
+          user ? goDash() : openLogin();
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
         });
         document.querySelectorAll("[data-connect]").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -1447,10 +1473,13 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             .signInWithPassword(c)
             .then(function (r) {
               if (r.error) {
+<<<<<<< HEAD
                 if (/confirm/i.test(r.error.message)) {
                   showVerify(c.email, "login");
                   return;
                 }
+=======
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
                 authSt.textContent = "Could not log in: " + r.error.message;
                 return;
               }
@@ -1469,11 +1498,15 @@ checking mail filtering ... <span class="ok">ok</span></pre>
           if (!c) return;
           authSt.textContent = "Creating account ...";
           sb.auth
+<<<<<<< HEAD
             .signUp({
               email: c.email,
               password: c.password,
               options: { emailRedirectTo: redirectUrl() },
             })
+=======
+            .signUp(c)
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
             .then(function (r) {
               if (r.error) {
                 authSt.textContent =
@@ -1484,7 +1517,13 @@ checking mail filtering ... <span class="ok">ok</span></pre>
                 $("authForm").reset();
                 authSt.textContent = "";
                 dlg.close();
+<<<<<<< HEAD
               } else showVerify(c.email, "signup");
+=======
+              } else
+                authSt.textContent =
+                  "Account created. Check your email to confirm it, then log in.";
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
             })
             .catch(function () {
               authSt.textContent =
@@ -1496,6 +1535,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
         });
         function setUser(u) {
           user = u;
+<<<<<<< HEAD
           var okU = u && u.email_confirmed_at;
           $("dash").hidden = !okU;
           if (u && !okU) showVerify(u.email, "session");
@@ -1505,6 +1545,13 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             loadSites();
             updateAccount(u);
           } else sites = [];
+=======
+          $("dash").hidden = !u;
+          $("loginBtn").textContent = u ? "Dashboard" : "Login";
+          $("who").textContent = u ? u.email : "";
+          if (u) loadSites();
+          else sites = [];
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
         }
         function loadSites(selectId) {
           sb.from("sw_sites")
@@ -1609,6 +1656,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
               loadSites(r.data.id);
             });
         });
+<<<<<<< HEAD
         function redirectUrl() {
           return location.origin + location.pathname;
         }
@@ -1839,6 +1887,12 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             if (fl && r.data.session) setTimeout(openDelete, 300);
           });
 
+=======
+        if (sb) {
+          sb.auth.getSession().then(function (r) {
+            setUser(r.data.session && r.data.session.user);
+          });
+>>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
           sb.auth.onAuthStateChange(function (_e, session) {
             setUser(session && session.user);
           });
