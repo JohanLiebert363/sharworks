@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex" />
+    <title>Dashboard – Shar Works</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="index.html">Shar Works</a>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <select id="lang" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="sr">SR</option>
+            <option value="de">DE</option>
+          </select>
+        </nav>
+      </header>
+
+      <div id="flash" class="flash" role="status" hidden></div>
+      <div id="gate" role="status">Checking your session ...</div>
+
+      <section class="pad" id="verifyBox" hidden>
+        <div class="win">
+          <div class="bar"><span>verify-email</span></div>
+          <div class="f">
+            <div id="vSt" role="status"></div>
+            <label
+              >Email<input id="vEmail" type="email" readonly autocomplete="email"
+            /></label>
+            <button class="btn" type="button" id="vResend">
+              Resend confirmation email
+            </button>
+            <button class="btn alt" type="button" id="vCheck">
+              I have confirmed my email
+            </button>
+            <button class="btn alt" type="button" id="vSignOut">
+              Sign out
+            </button>
+            <div id="vMsg" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pad" id="mfaGate" hidden>
+        <div class="win">
+          <div class="bar"><span>two-factor.check</span></div>
+          <form class="f" id="mfaGateForm" novalidate>
+            <div>
+              Enter the 6-digit code from your authenticator app to continue.
+            </div>
+            <label
+              >6-digit code<input
+                id="mfaGateCode"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                pattern="[0-9]*"
+            /></label>
+            <button class="btn" type="submit">Verify</button>
+            <button class="btn alt" type="button" id="mfaGateOut">
+              Sign out
+            </button>
+            <div id="mfaGateSt" role="status"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="pad" id="dash" hidden>
+        <h2>Your dashboard</h2>
+        <div class="dg">
+          <div class="win">
+            <div class="bar">
+              <span>connect-url.form</span
+              ><button class="lo" id="logout" type="button">Log out</button>
+            </div>
+            <form class="f" id="siteForm" novalidate>
+              <label
+                >Website or app URL<input
+                  name="url"
+                  type="url"
+                  placeholder="https://example.com"
+                  required
+              /></label>
+              <button class="btn" type="submit">Connect URL</button>
+              <div id="siteSt" role="status"></div>
+            </form>
+          </div>
+          <div class="win">
+            <div class="bar">
+              <span>admin-panel</span><span id="who"></span>
+            </div>
+            <div class="f">
+              <label>Connected site<select id="siteSel"></select></label>
+              <div class="stats">
+                <div><b id="sTotal">-</b><span>total visits</span></div>
+                <div><b id="s7">-</b><span>last 7 days</span></div>
+                <div><b id="sToday">-</b><span>today</span></div>
+              </div>
+              <details>
+                <summary>Install the visit counter</summary>
+                <p class="note">
+                  Paste this before the closing body tag of your site. Visits
+                  are counted only after it is installed.
+                </p>
+                <textarea id="snip" readonly rows="6"></textarea>
+                <button class="btn alt sm" id="copy" type="button">
+                  Copy snippet
+                </button>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="win" style="margin-top: 28px">
+          <div class="bar">
+            <span>security-checklist</span><span>placeholder</span>
+          </div>
+          <ul class="chk">
+            <li><i></i><span>DDoS protection</span><em>Not scanned yet</em></li>
+            <li>
+              <i></i><span>Two-factor authentication (2FA)</span
+              ><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>SQL injection protection</span
+              ><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>Cross-site scripting (XSS) protection</span
+              ><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>HTTPS and certificate</span><em>Not scanned yet</em>
+            </li>
+            <li>
+              <i></i><span>Login rate limiting</span><em>Not scanned yet</em>
+            </li>
+          </ul>
+          <div class="note" style="padding: 0 18px 16px">
+            This checklist is a placeholder. No scan runs yet, and nothing here
+            changes your site.
+          </div>
+        </div>
+        <div class="win" id="noticeBox" style="margin-top: 28px">
+          <div class="bar"><span>notices.log</span></div>
+          <ul class="chk" id="notices"></ul>
+          <div class="note" style="padding: 0 18px 16px">
+            These notices are worked out from your real account status. They
+            are not sent by email.
+          </div>
+        </div>
+        <div class="dg">
+          <div class="win" id="mfaBox">
+            <div class="bar"><span>two-factor.setup</span></div>
+            <div class="f">
+              <h3 class="sh">Two-factor authentication</h3>
+              <p style="margin: 0">
+                Protect your account with a code from an authenticator app,
+                such as Google Authenticator, Authy or 1Password.
+              </p>
+              <div id="mfaStatus" role="status"></div>
+              <button class="btn" type="button" id="mfaStart" hidden>
+                Set up two-factor authentication
+              </button>
+              <form id="mfaEnroll" class="f" style="padding: 0" hidden novalidate>
+                <div>Scan this QR code with your authenticator app</div>
+                <img
+                  id="mfaQr"
+                  alt="QR code"
+                  width="180"
+                  height="180"
+                  style="background: #fff; padding: 6px; border: 2px solid var(--ink)"
+                />
+                <div class="note">Or enter this key manually</div>
+                <code id="mfaSecret" class="secret"></code>
+                <label
+                  >6-digit code<input
+                    id="mfaCode"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]*"
+                /></label>
+                <button class="btn" type="submit">Verify and turn on</button>
+                <button class="btn alt" type="button" id="mfaCancel">
+                  Cancel
+                </button>
+              </form>
+              <form id="mfaOff" class="f" style="padding: 0" hidden novalidate>
+                <label
+                  >6-digit code<input
+                    id="mfaOffCode"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]*"
+                /></label>
+                <button class="btn danger" type="submit">
+                  Turn off two-factor authentication
+                </button>
+              </form>
+              <div id="mfaSt" role="status"></div>
+            </div>
+          </div>
+          <div class="win" id="sessBox">
+            <div class="bar"><span>sessions</span></div>
+            <div class="f">
+              <h3 class="sh">Sessions</h3>
+              <dl class="ac" id="sessInfo">
+                <dt>Signed in with</dt>
+                <dd id="seProv"></dd>
+                <dt>Last sign-in</dt>
+                <dd id="seLast"></dd>
+                <dt>Security level</dt>
+                <dd id="seAal"></dd>
+              </dl>
+              <button class="btn alt" type="button" id="soOthers">
+                Sign out other devices
+              </button>
+              <button class="btn alt" type="button" id="soAll">
+                Sign out everywhere
+              </button>
+              <div id="sessSt" role="status"></div>
+              <div class="note">
+                Supabase does not give the browser a list of your devices, so
+                this page cannot show one. You can still end every other
+                session at once.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="win" id="actBox" style="margin-top: 28px">
+          <div class="bar"><span>activity.log</span></div>
+          <div class="f" style="padding-bottom: 0">
+            <h3 class="sh">Recent account activity</h3>
+          </div>
+          <ul class="chk" id="actList"></ul>
+          <div class="note" style="padding: 0 18px 16px">
+            Built from your real account records. Supabase does not keep a
+            browsable login history for the browser, so only these events are
+            shown.
+          </div>
+        </div>
+        <div class="win" id="settings" style="margin-top: 28px">
+          <div class="bar"><span>settings / account</span></div>
+          <div class="f">
+            <h3 class="sh">Account</h3>
+            <dl class="ac">
+              <dt>Email</dt>
+              <dd id="acEmail"></dd>
+              <dt>Sign-in method</dt>
+              <dd id="acProv"></dd>
+              <dt>Email status</dt>
+              <dd id="acVer"></dd>
+              <dt>Member since</dt>
+              <dd id="acJoined"></dd>
+            </dl>
+            <h3 class="sh">Delete account</h3>
+            <p style="margin: 0">
+              Permanently delete your account and everything connected to it.
+              This cannot be undone.
+            </p>
+            <button class="btn danger" type="button" id="delOpen">
+              Delete account
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+        <dialog id="delDlg" aria-labelledby="delT">
+      <form class="win" id="delForm" novalidate>
+        <div class="bar"><span id="delT">delete-account.form</span></div>
+        <div class="f">
+          <p style="margin: 0">
+            This permanently deletes your account, your connected sites and
+            their visit data. It cannot be undone.
+          </p>
+          <label id="delPwRow"
+            >Confirm your password<input
+              id="delPw"
+              type="password"
+              autocomplete="current-password"
+          /></label>
+          <label id="delCodeRow" hidden
+            >6-digit code<input
+              id="delCode"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              pattern="[0-9]*"
+          /></label>
+          <div id="delOAuthRow" hidden>
+            <p style="margin: 0 0 10px">
+              You signed in with a provider. Verify your identity again before
+              deleting:
+            </p>
+            <button class="btn alt" type="button" id="delReauth">
+              Verify again
+            </button>
+          </div>
+          <label
+            >Type DELETE to confirm<input id="delConfirm" autocomplete="off"
+          /></label>
+          <button class="btn danger" type="submit" id="delGo">
+            Delete my account permanently
+          </button>
+          <button class="btn alt" type="button" id="delCancel">Cancel</button>
+          <div id="delSt" role="status"></div>
+        </div>
+      </form>
+    </dialog>
+    <script src="i18n.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
