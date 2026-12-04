@@ -554,6 +554,253 @@
       "Shar Works – Sajber bezbednost",
       "Shar Works – Cybersicherheit",
     ],
+    ["Home", "Početna", "Startseite"],
+    [
+      "Checking your session ...",
+      "Provera sesije ...",
+      "Sitzung wird überprüft ...",
+    ],
+    [
+      "Could not confirm your session. Check your connection and reload the page.",
+      "Sesiju nije moguće potvrditi. Proverite vezu i ponovo učitajte stranicu.",
+      "Die Sitzung konnte nicht bestätigt werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu.",
+    ],
+    [
+      "The dashboard is not set up yet: the Supabase URL and key are missing from config.js, or the Supabase script could not load.",
+      "Kontrolna tabla još nije podešena: Supabase URL i ključ nedostaju u config.js ili se Supabase skripta nije učitala.",
+      "Das Dashboard ist noch nicht eingerichtet: Supabase-URL und -Schlüssel fehlen in config.js oder das Supabase-Skript konnte nicht geladen werden.",
+    ],
+    [
+      "I have confirmed my email",
+      "Potvrdio/la sam e-mail",
+      "Ich habe meine E-Mail bestätigt",
+    ],
+    ["Checking ...", "Provera ...", "Überprüfung ..."],
+    [
+      "Your email is not confirmed yet.",
+      "Vaš e-mail još nije potvrđen.",
+      "Ihre E-Mail ist noch nicht bestätigt.",
+    ],
+    [
+      "Dashboard – Shar Works",
+      "Kontrolna tabla – Shar Works",
+      "Dashboard – Shar Works",
+    ],
+    [
+      "Notices",
+      "Obaveštenja",
+      "Hinweise",
+    ],
+    [
+      "These notices are worked out from your real account status. They are not sent by email.",
+      "Ova obaveštenja se izračunavaju iz stvarnog stanja vašeg naloga. Ne šalju se e-poštom.",
+      "Diese Hinweise werden aus dem tatsächlichen Status Ihres Kontos berechnet. Sie werden nicht per E-Mail gesendet.",
+    ],
+    [
+      "Two-factor authentication",
+      "Dvofaktorska autentifikacija",
+      "Zwei-Faktor-Authentifizierung",
+    ],
+    [
+      "Protect your account with a code from an authenticator app, such as Google Authenticator, Authy or 1Password.",
+      "Zaštitite nalog kodom iz aplikacije za autentifikaciju, kao što su Google Authenticator, Authy ili 1Password.",
+      "Schützen Sie Ihr Konto mit einem Code aus einer Authenticator-App, z. B. Google Authenticator, Authy oder 1Password.",
+    ],
+    [
+      "Two-factor authentication is on.",
+      "Dvofaktorska autentifikacija je uključena.",
+      "Die Zwei-Faktor-Authentifizierung ist aktiviert.",
+    ],
+    [
+      "Two-factor authentication is off.",
+      "Dvofaktorska autentifikacija je isključena.",
+      "Die Zwei-Faktor-Authentifizierung ist deaktiviert.",
+    ],
+    [
+      "Two-factor authentication is off. Turn it on to protect your account.",
+      "Dvofaktorska autentifikacija je isključena. Uključite je da zaštitite nalog.",
+      "Die Zwei-Faktor-Authentifizierung ist deaktiviert. Aktivieren Sie sie, um Ihr Konto zu schützen.",
+    ],
+    [
+      "No site is connected yet. Connect a URL to start counting visits.",
+      "Još nijedan sajt nije povezan. Povežite URL da biste počeli da brojite posete.",
+      "Es ist noch keine Website verbunden. Verbinden Sie eine URL, um Besuche zu zählen.",
+    ],
+    [
+      "Set up two-factor authentication",
+      "Podesi dvofaktorsku autentifikaciju",
+      "Zwei-Faktor-Authentifizierung einrichten",
+    ],
+    [
+      "Scan this QR code with your authenticator app",
+      "Skenirajte ovaj QR kod aplikacijom za autentifikaciju",
+      "Scannen Sie diesen QR-Code mit Ihrer Authenticator-App",
+    ],
+    [
+      "Or enter this key manually",
+      "Ili ručno unesite ovaj ključ",
+      "Oder geben Sie diesen Schlüssel manuell ein",
+    ],
+    [
+      "6-digit code",
+      "Šestocifreni kod",
+      "6-stelliger Code",
+    ],
+    [
+      "Verify and turn on",
+      "Potvrdi i uključi",
+      "Bestätigen und aktivieren",
+    ],
+    [
+      "Turn off two-factor authentication",
+      "Isključi dvofaktorsku autentifikaciju",
+      "Zwei-Faktor-Authentifizierung deaktivieren",
+    ],
+    [
+      "Sessions",
+      "Sesije",
+      "Sitzungen",
+    ],
+    [
+      "Signed in with",
+      "Prijavljeni putem",
+      "Angemeldet mit",
+    ],
+    [
+      "Last sign-in",
+      "Poslednja prijava",
+      "Letzte Anmeldung",
+    ],
+    [
+      "Security level",
+      "Nivo bezbednosti",
+      "Sicherheitsstufe",
+    ],
+    [
+      "Password only",
+      "Samo lozinka",
+      "Nur Passwort",
+    ],
+    [
+      "Password and authenticator app",
+      "Lozinka i aplikacija za autentifikaciju",
+      "Passwort und Authenticator-App",
+    ],
+    [
+      "Sign out other devices",
+      "Odjavi ostale uređaje",
+      "Andere Geräte abmelden",
+    ],
+    [
+      "Sign out everywhere",
+      "Odjavi se svuda",
+      "Überall abmelden",
+    ],
+    [
+      "Supabase does not give the browser a list of your devices, so this page cannot show one. You can still end every other session at once.",
+      "Supabase pregledaču ne daje listu vaših uređaja, pa je ova stranica ne može prikazati. I dalje možete odjednom završiti sve ostale sesije.",
+      "Supabase stellt dem Browser keine Geräteliste zur Verfügung, daher kann diese Seite keine anzeigen. Sie können aber alle anderen Sitzungen auf einmal beenden.",
+    ],
+    [
+      "Recent account activity",
+      "Nedavna aktivnost naloga",
+      "Letzte Kontoaktivität",
+    ],
+    [
+      "Built from your real account records. Supabase does not keep a browsable login history for the browser, so only these events are shown.",
+      "Napravljeno iz stvarnih zapisa vašeg naloga. Supabase ne čuva istoriju prijava dostupnu pregledaču, pa se prikazuju samo ovi događaji.",
+      "Aus Ihren tatsächlichen Kontodaten erstellt. Supabase führt keinen für den Browser abrufbaren Anmeldeverlauf, daher werden nur diese Ereignisse angezeigt.",
+    ],
+    [
+      "Account created",
+      "Nalog kreiran",
+      "Konto erstellt",
+    ],
+    [
+      "Email confirmed",
+      "E-mail potvrđen",
+      "E-Mail bestätigt",
+    ],
+    [
+      "Authenticator app added",
+      "Aplikacija za autentifikaciju dodata",
+      "Authenticator-App hinzugefügt",
+    ],
+    [
+      "Site connected",
+      "Sajt povezan",
+      "Website verbunden",
+    ],
+    [
+      "Enter the 6-digit code from your authenticator app to continue.",
+      "Unesite šestocifreni kod iz aplikacije za autentifikaciju da biste nastavili.",
+      "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein, um fortzufahren.",
+    ],
+    [
+      "Verify",
+      "Potvrdi",
+      "Bestätigen",
+    ],
+    [
+      "Enter the 6-digit code.",
+      "Unesite šestocifreni kod.",
+      "Geben Sie den 6-stelligen Code ein.",
+    ],
+    [
+      "Enter the 6-digit code to turn it off.",
+      "Unesite šestocifreni kod da biste je isključili.",
+      "Geben Sie den 6-stelligen Code ein, um sie zu deaktivieren.",
+    ],
+    [
+      "The code is not correct. Try again.",
+      "Kod nije ispravan. Pokušajte ponovo.",
+      "Der Code ist nicht korrekt. Bitte erneut versuchen.",
+    ],
+    [
+      "Two-factor authentication is now on.",
+      "Dvofaktorska autentifikacija je sada uključena.",
+      "Die Zwei-Faktor-Authentifizierung ist jetzt aktiviert.",
+    ],
+    [
+      "Two-factor authentication is now off.",
+      "Dvofaktorska autentifikacija je sada isključena.",
+      "Die Zwei-Faktor-Authentifizierung ist jetzt deaktiviert.",
+    ],
+    [
+      "Could not start setup: ",
+      "Podešavanje nije moguće pokrenuti: ",
+      "Einrichtung konnte nicht gestartet werden: ",
+    ],
+    [
+      "Could not turn it off: ",
+      "Isključivanje nije uspelo: ",
+      "Deaktivieren fehlgeschlagen: ",
+    ],
+    [
+      "No authenticator app found for this account.",
+      "Za ovaj nalog nije pronađena aplikacija za autentifikaciju.",
+      "Für dieses Konto wurde keine Authenticator-App gefunden.",
+    ],
+    [
+      "Signing out ...",
+      "Odjavljivanje ...",
+      "Abmeldung ...",
+    ],
+    [
+      "Signed out on all other devices.",
+      "Odjavljeni ste na svim ostalim uređajima.",
+      "Auf allen anderen Geräten abgemeldet.",
+    ],
+    [
+      "Could not sign out other devices: ",
+      "Odjava ostalih uređaja nije uspela: ",
+      "Andere Geräte konnten nicht abgemeldet werden: ",
+    ],
+    [
+      "Enter the 6-digit code from your authenticator app.",
+      "Unesite šestocifreni kod iz aplikacije za autentifikaciju.",
+      "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
+    ],
   ];
   var D = { sr: {}, de: {} };
   T.forEach(function (r) {
@@ -616,8 +863,8 @@
       if (!e.__a) e.__a = e.getAttribute("aria-label");
       e.setAttribute("aria-label", (d && d[e.__a]) || e.__a);
     });
-    document.title =
-      (d && d["Shar Works – Cybersecurity"]) || "Shar Works – Cybersecurity";
+    if (!document.__t) document.__t = document.title;
+    document.title = (d && d[document.__t]) || document.__t;
   }
   function init() {
     var sel = document.getElementById("lang"),
@@ -647,6 +894,15 @@
       });
     });
     [
+      "gate",
+      "notices",
+      "actList",
+      "mfaStatus",
+      "mfaSt",
+      "mfaGateSt",
+      "sessSt",
+      "seProv",
+      "seAal",
       "authSt",
       "vSt",
       "vMsg",

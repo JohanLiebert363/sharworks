@@ -499,9 +499,6 @@
         display: grid;
         gap: 14px;
       }
-      .stats span {
-        line-height: 1.4;
-      }
       .btn.sm {
         padding: 6px 14px;
         font-size: 0.88rem;
@@ -519,87 +516,6 @@
       }
       dialog .f .btn {
         width: 100%;
-      }
-      .dg {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-        margin-top: 32px;
-        align-items: start;
-      }
-      .lo {
-        background: none;
-        border: 0;
-        color: inherit;
-        font: inherit;
-        text-decoration: underline;
-        cursor: pointer;
-        padding: 0;
-      }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-      }
-      .stats div {
-        border: 2px solid var(--ink);
-        padding: 10px;
-      }
-      .stats b {
-        display: block;
-        font:
-          900 1.8rem/1 Archivo,
-          sans-serif;
-      }
-      .stats span {
-        font:
-          400 0.72rem "Space Mono",
-          monospace;
-        color: var(--mute);
-      }
-      details summary {
-        font-weight: 800;
-        cursor: pointer;
-        margin-bottom: 8px;
-      }
-      details textarea {
-        font:
-          400 0.75rem/1.4 "Space Mono",
-          monospace;
-        min-height: 0;
-        margin: 8px 0;
-      }
-      .chk {
-        list-style: none;
-        margin: 0;
-        padding: 6px 18px;
-      }
-      .chk li {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--mute);
-      }
-      .chk li:last-child {
-        border: 0;
-      }
-      .chk i {
-        width: 20px;
-        height: 20px;
-        border: 2px solid var(--ink);
-        flex: none;
-      }
-      .chk span {
-        flex: 1;
-        font-weight: 800;
-      }
-      .chk em {
-        font:
-          400 0.75rem "Space Mono",
-          monospace;
-        color: var(--mute);
-        font-style: normal;
       }
       #status {
         min-height: 0;
@@ -682,11 +598,6 @@
           gap: 10px;
         }
       }
-      @media (max-width: 860px) {
-        .dg {
-          grid-template-columns: 1fr;
-        }
-      }
       @media (max-width: 600px) {
         .hide-sm {
           display: none;
@@ -713,7 +624,6 @@
           margin-top: 2px;
         }
       }
-<<<<<<< HEAD
       [hidden] {
         display: none !important;
       }
@@ -740,30 +650,6 @@
         margin-left: 6px;
         border-width: 2px;
       }
-      .btn.danger {
-        background: #d1213f;
-        color: #fff;
-      }
-      .sh {
-        margin: 0;
-        font:
-          900 1.25rem Archivo,
-          sans-serif;
-        letter-spacing: -0.02em;
-      }
-      .ac {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 6px 16px;
-        margin: 0;
-      }
-      .ac dt {
-        font-weight: 800;
-      }
-      .ac dd {
-        margin: 0;
-        overflow-wrap: anywhere;
-      }
       .flash {
         margin: 10px auto;
         width: min(1080px, calc(100% - 40px));
@@ -776,8 +662,6 @@
         max-height: 92vh;
         overflow: auto;
       }
-=======
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
     </style>
     <script src="config.js"></script>
   </head>
@@ -789,8 +673,8 @@
           <a href="#what" class="hide-sm">What we do</a>
           <a href="#team" class="hide-sm">Team</a>
           <a href="#forum">Forum</a>
+          <a href="dashboard.html" id="dashLink">Dashboard</a>
           <button class="btn sm" id="loginBtn" type="button">Login</button>
-<<<<<<< HEAD
           <select id="lang" aria-label="Language">
             <option value="en">EN</option>
             <option value="sr">SR</option>
@@ -800,11 +684,6 @@
       </header>
 
       <div id="flash" class="flash" role="status" hidden></div>
-=======
-        </nav>
-      </header>
-
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
       <main id="top">
         <div class="hero">
           <div>
@@ -1011,110 +890,6 @@ checking mail filtering ... <span class="ok">ok</span></pre>
         </div>
       </section>
 
-      <section class="pad" id="dash" hidden>
-        <h2>Your dashboard</h2>
-        <div class="dg">
-          <div class="win">
-            <div class="bar">
-              <span>connect-url.form</span
-              ><button class="lo" id="logout" type="button">Log out</button>
-            </div>
-            <form class="f" id="siteForm" novalidate>
-              <label
-                >Website or app URL<input
-                  name="url"
-                  type="url"
-                  placeholder="https://example.com"
-                  required
-              /></label>
-              <button class="btn" type="submit">Connect URL</button>
-              <div id="siteSt" role="status"></div>
-            </form>
-          </div>
-          <div class="win">
-            <div class="bar">
-              <span>admin-panel</span><span id="who"></span>
-            </div>
-            <div class="f">
-              <label>Connected site<select id="siteSel"></select></label>
-              <div class="stats">
-                <div><b id="sTotal">-</b><span>total visits</span></div>
-                <div><b id="s7">-</b><span>last 7 days</span></div>
-                <div><b id="sToday">-</b><span>today</span></div>
-              </div>
-              <details>
-                <summary>Install the visit counter</summary>
-                <p class="note">
-                  Paste this before the closing body tag of your site. Visits
-                  are counted only after it is installed.
-                </p>
-                <textarea id="snip" readonly rows="6"></textarea>
-                <button class="btn alt sm" id="copy" type="button">
-                  Copy snippet
-                </button>
-              </details>
-            </div>
-          </div>
-        </div>
-        <div class="win" style="margin-top: 28px">
-          <div class="bar">
-            <span>security-checklist</span><span>placeholder</span>
-          </div>
-          <ul class="chk">
-            <li><i></i><span>DDoS protection</span><em>Not scanned yet</em></li>
-            <li>
-              <i></i><span>Two-factor authentication (2FA)</span
-              ><em>Not scanned yet</em>
-            </li>
-            <li>
-              <i></i><span>SQL injection protection</span
-              ><em>Not scanned yet</em>
-            </li>
-            <li>
-              <i></i><span>Cross-site scripting (XSS) protection</span
-              ><em>Not scanned yet</em>
-            </li>
-            <li>
-              <i></i><span>HTTPS and certificate</span><em>Not scanned yet</em>
-            </li>
-            <li>
-              <i></i><span>Login rate limiting</span><em>Not scanned yet</em>
-            </li>
-          </ul>
-          <div class="note" style="padding: 0 18px 16px">
-            This checklist is a placeholder. No scan runs yet, and nothing here
-            changes your site.
-          </div>
-        </div>
-<<<<<<< HEAD
-        <div class="win" id="settings" style="margin-top: 28px">
-          <div class="bar"><span>settings / account</span></div>
-          <div class="f">
-            <h3 class="sh">Account</h3>
-            <dl class="ac">
-              <dt>Email</dt>
-              <dd id="acEmail"></dd>
-              <dt>Sign-in method</dt>
-              <dd id="acProv"></dd>
-              <dt>Email status</dt>
-              <dd id="acVer"></dd>
-              <dt>Member since</dt>
-              <dd id="acJoined"></dd>
-            </dl>
-            <h3 class="sh">Delete account</h3>
-            <p style="margin: 0">
-              Permanently delete your account and everything connected to it.
-              This cannot be undone.
-            </p>
-            <button class="btn danger" type="button" id="delOpen">
-              Delete account
-            </button>
-          </div>
-        </div>
-=======
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
-      </section>
-
       <section class="pad" id="forum" style="padding-top: 0">
         <h2>Forum</h2>
         <p style="max-width: 34em">
@@ -1312,7 +1087,6 @@ checking mail filtering ... <span class="ok">ok</span></pre>
       <form class="win" id="authForm" novalidate>
         <div class="bar"><span id="authT">login.form</span></div>
         <div class="f">
-<<<<<<< HEAD
           <button class="btn alt" type="button" id="oGoogle">
             Continue with Google
           </button>
@@ -1320,8 +1094,6 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             Continue with GitHub
           </button>
           <div class="note" style="text-align: center">or</div>
-=======
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
           <label
             >Email<input
               name="email"
@@ -1345,7 +1117,6 @@ checking mail filtering ... <span class="ok">ok</span></pre>
           <div id="authSt" role="status"></div>
         </div>
       </form>
-<<<<<<< HEAD
       <div class="win" id="verifyBox" hidden>
         <div class="bar"><span>verify-email</span></div>
         <div class="f">
@@ -1366,87 +1137,44 @@ checking mail filtering ... <span class="ok">ok</span></pre>
         </div>
       </div>
     </dialog>
-    <dialog id="delDlg" aria-labelledby="delT">
-      <form class="win" id="delForm" novalidate>
-        <div class="bar"><span id="delT">delete-account.form</span></div>
-        <div class="f">
-          <p style="margin: 0">
-            This permanently deletes your account, your connected sites and
-            their visit data. It cannot be undone.
-          </p>
-          <label id="delPwRow"
-            >Confirm your password<input
-              id="delPw"
-              type="password"
-              autocomplete="current-password"
-          /></label>
-          <div id="delOAuthRow" hidden>
-            <p style="margin: 0 0 10px">
-              You signed in with a provider. Verify your identity again before
-              deleting:
-            </p>
-            <button class="btn alt" type="button" id="delReauth">
-              Verify again
-            </button>
-          </div>
-          <label
-            >Type DELETE to confirm<input id="delConfirm" autocomplete="off"
-          /></label>
-          <button class="btn danger" type="submit" id="delGo">
-            Delete my account permanently
-          </button>
-          <button class="btn alt" type="button" id="delCancel">Cancel</button>
-          <div id="delSt" role="status"></div>
-        </div>
-      </form>
-    </dialog>
     <script src="i18n.js"></script>
 
-=======
-    </dialog>
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+    <script src="supabase-client.js"></script>
     <script>
       (function () {
-        var CFG = window.SHAR_CONFIG || {},
-          SUPABASE_URL = CFG.supabaseUrl || "",
-          SUPABASE_ANON_KEY = CFG.supabaseKey || "";
+        var A = window.SharAuth,
+          sb = A.client;
         var $ = function (i) {
           return document.getElementById(i);
         };
-        var ok = SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase;
-        var sb = ok
-          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-          : null;
         var dlg = $("authDlg"),
           authSt = $("authSt"),
-          sites = [],
           user = null;
+        // True when this page load is the return trip from an email link or OAuth
+        // provider; read before Supabase consumes and clears the URL.
+        var fromAuth = /access_token=|[?&]code=/.test(
+          location.hash + location.search,
+        );
         function openLogin(msg) {
-<<<<<<< HEAD
           hideVerify();
-=======
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
           authSt.textContent = !sb
             ? "Login is not set up yet: the Supabase URL and key are missing from config.js."
             : msg || "";
-          dlg.showModal();
+          if (!dlg.open) dlg.showModal();
         }
-        function goDash() {
-          $("dash").scrollIntoView({ behavior: "smooth" });
+        function toDash(hash) {
+          location.href = A.DASHBOARD + (hash || "");
         }
         $("loginBtn").addEventListener("click", function () {
-<<<<<<< HEAD
-          user && user.email_confirmed_at ? goDash() : openLogin();
-=======
-          user ? goDash() : openLogin();
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
+          if (A.isVerified(user)) sb.auth.signOut();
+          else openLogin();
         });
         document.querySelectorAll("[data-connect]").forEach(function (b) {
           b.addEventListener("click", function () {
             if (!user) return openLogin("Log in to connect your URL.");
-            goDash();
-            $("siteForm").elements.url.focus();
+            if (!A.isVerified(user)) return showVerify(user.email, "session");
+            toDash("#connect");
           });
         });
         $("authClose").addEventListener("click", function () {
@@ -1473,19 +1201,17 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             .signInWithPassword(c)
             .then(function (r) {
               if (r.error) {
-<<<<<<< HEAD
                 if (/confirm/i.test(r.error.message)) {
                   showVerify(c.email, "login");
                   return;
                 }
-=======
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
                 authSt.textContent = "Could not log in: " + r.error.message;
                 return;
               }
               $("authForm").reset();
               authSt.textContent = "";
               dlg.close();
+              toDash();
             })
             .catch(function () {
               authSt.textContent =
@@ -1498,15 +1224,11 @@ checking mail filtering ... <span class="ok">ok</span></pre>
           if (!c) return;
           authSt.textContent = "Creating account ...";
           sb.auth
-<<<<<<< HEAD
             .signUp({
               email: c.email,
               password: c.password,
-              options: { emailRedirectTo: redirectUrl() },
+              options: { emailRedirectTo: A.homeUrl() },
             })
-=======
-            .signUp(c)
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
             .then(function (r) {
               if (r.error) {
                 authSt.textContent =
@@ -1517,148 +1239,19 @@ checking mail filtering ... <span class="ok">ok</span></pre>
                 $("authForm").reset();
                 authSt.textContent = "";
                 dlg.close();
-<<<<<<< HEAD
+                toDash();
               } else showVerify(c.email, "signup");
-=======
-              } else
-                authSt.textContent =
-                  "Account created. Check your email to confirm it, then log in.";
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
             })
             .catch(function () {
               authSt.textContent =
                 "Could not reach the server. Check your connection.";
             });
         });
-        $("logout").addEventListener("click", function () {
-          sb.auth.signOut();
-        });
         function setUser(u) {
           user = u;
-<<<<<<< HEAD
-          var okU = u && u.email_confirmed_at;
-          $("dash").hidden = !okU;
+          var okU = A.isVerified(u);
           if (u && !okU) showVerify(u.email, "session");
-          $("loginBtn").textContent = okU ? "Dashboard" : "Login";
-          $("who").textContent = u ? u.email : "";
-          if (okU) {
-            loadSites();
-            updateAccount(u);
-          } else sites = [];
-=======
-          $("dash").hidden = !u;
-          $("loginBtn").textContent = u ? "Dashboard" : "Login";
-          $("who").textContent = u ? u.email : "";
-          if (u) loadSites();
-          else sites = [];
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
-        }
-        function loadSites(selectId) {
-          sb.from("sw_sites")
-            .select("id,url")
-            .order("created_at", { ascending: false })
-            .then(function (r) {
-              var sel = $("siteSel");
-              sel.innerHTML = "";
-              sites = r.data || [];
-              if (r.error) {
-                $("siteSt").textContent =
-                  "Could not load your sites: " + r.error.message;
-              }
-              if (!sites.length) {
-                var o = document.createElement("option");
-                o.textContent = "No site connected yet";
-                o.value = "";
-                sel.appendChild(o);
-              }
-              sites.forEach(function (s) {
-                var o = document.createElement("option");
-                o.value = s.id;
-                o.textContent = s.url;
-                sel.appendChild(o);
-              });
-              if (selectId) sel.value = selectId;
-              showSite();
-            });
-        }
-        function showSite() {
-          var id = $("siteSel").value,
-            ids = ["sTotal", "s7", "sToday"];
-          ids.forEach(function (i) {
-            $(i).textContent = "-";
-          });
-          $("snip").value = id
-            ? '<script>fetch("' +
-              SUPABASE_URL +
-              '/rest/v1/sw_visits",{method:"POST",headers:{apikey:"' +
-              SUPABASE_ANON_KEY +
-              '","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({site_id:"' +
-              id +
-              '",path:location.pathname}),keepalive:true}).catch(function(){});<\/script>'
-            : "Connect a URL first.";
-          if (!id) return;
-          var now = new Date(),
-            day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          [
-            ["sTotal", null],
-            ["s7", new Date(now - 7 * 864e5)],
-            ["sToday", day],
-          ].forEach(function (x) {
-            var q = sb
-              .from("sw_visits")
-              .select("id", { count: "exact", head: true })
-              .eq("site_id", id);
-            if (x[1]) q = q.gte("created_at", x[1].toISOString());
-            q.then(function (r) {
-              $(x[0]).textContent = r.error ? "?" : r.count;
-            });
-          });
-        }
-        $("siteSel").addEventListener("change", showSite);
-        $("copy").addEventListener("click", function () {
-          var t = $("snip");
-          t.select();
-          (navigator.clipboard
-            ? navigator.clipboard.writeText(t.value)
-            : Promise.reject()
-          ).then(
-            function () {
-              $("copy").textContent = "Copied";
-            },
-            function () {
-              document.execCommand("copy");
-            },
-          );
-        });
-        $("siteForm").addEventListener("submit", function (e) {
-          e.preventDefault();
-          var st = $("siteSt"),
-            u = this.elements.url.value.trim();
-          if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)) {
-            st.textContent =
-              "Enter a full URL that starts with http:// or https://.";
-            return;
-          }
-          st.textContent = "Connecting ...";
-          sb.from("sw_sites")
-            .insert({ url: u })
-            .select("id")
-            .single()
-            .then(function (r) {
-              if (r.error) {
-                st.textContent =
-                  "Could not connect the URL: " + r.error.message;
-                return;
-              }
-              st.textContent =
-                "Connected. Install the visit counter to start counting.";
-              $("siteForm").reset();
-              loadSites(r.data.id);
-            });
-        });
-<<<<<<< HEAD
-        function redirectUrl() {
-          return location.origin + location.pathname;
+          $("loginBtn").textContent = okU ? "Log out" : "Login";
         }
         function flash(m) {
           var f = $("flash");
@@ -1708,7 +1301,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             .resend({
               type: "signup",
               email: em,
-              options: { emailRedirectTo: redirectUrl() },
+              options: { emailRedirectTo: A.homeUrl() },
             })
             .then(function (r) {
               vMsg.textContent = r.error
@@ -1723,11 +1316,7 @@ checking mail filtering ... <span class="ok">ok</span></pre>
         function oauth(provider) {
           if (!sb) return openLogin();
           authSt.textContent = "Redirecting ...";
-          sb.auth
-            .signInWithOAuth({
-              provider: provider,
-              options: { redirectTo: redirectUrl() },
-            })
+          A.oauth(provider, A.homeUrl())
             .then(function (r) {
               if (r.error)
                 authSt.textContent = "Could not sign in: " + r.error.message;
@@ -1742,122 +1331,6 @@ checking mail filtering ... <span class="ok">ok</span></pre>
         });
         $("oGithub").addEventListener("click", function () {
           oauth("github");
-        });
-        function provider() {
-          return (
-            (user && user.app_metadata && user.app_metadata.provider) || "email"
-          );
-        }
-        function updateAccount(u) {
-          var pv = (u.app_metadata && u.app_metadata.provider) || "email";
-          $("acEmail").textContent = u.email || "";
-          $("acProv").textContent =
-            pv === "email"
-              ? "Email and password"
-              : pv === "github"
-                ? "GitHub"
-                : pv.charAt(0).toUpperCase() + pv.slice(1);
-          $("acVer").textContent = u.email_confirmed_at
-            ? "Verified"
-            : "Not verified";
-          $("acJoined").textContent = u.created_at
-            ? new Date(u.created_at).toLocaleDateString()
-            : "";
-        }
-        var delDlg = $("delDlg"),
-          delSt = $("delSt");
-        function openDelete() {
-          $("delForm").reset();
-          delSt.textContent = "";
-          $("delPwRow").hidden = provider() !== "email";
-          $("delOAuthRow").hidden = provider() === "email";
-          delDlg.showModal();
-        }
-        $("delOpen").addEventListener("click", openDelete);
-        $("delCancel").addEventListener("click", function () {
-          delDlg.close();
-        });
-        $("delReauth").addEventListener("click", function () {
-          try {
-            sessionStorage.setItem("sw-del", "1");
-          } catch (e) {}
-          oauth(provider());
-        });
-        function doDelete(session) {
-          var go = $("delGo");
-          go.disabled = true;
-          delSt.textContent = "Deleting ...";
-          fetch("/api/delete-account", {
-            method: "POST",
-            headers: { Authorization: "Bearer " + session.access_token },
-          })
-            .then(function (r) {
-              return r
-                .json()
-                .catch(function () {
-                  return {};
-                })
-                .then(function (j) {
-                  return { ok: r.ok, status: r.status, j: j };
-                });
-            })
-            .then(function (x) {
-              if (!x.ok) {
-                go.disabled = false;
-                delSt.textContent =
-                  x.j.error === "reauth_required"
-                    ? "For your security, please verify your identity again."
-                    : "Could not delete the account. " +
-                      (x.status === 404
-                        ? "The deletion service is not available here."
-                        : "Please try again.");
-                return;
-              }
-              return sb.auth.signOut({ scope: "local" }).then(function () {
-                go.disabled = false;
-                delDlg.close();
-                setUser(null);
-                flash("Your account was deleted permanently.");
-              });
-            })
-            .catch(function () {
-              go.disabled = false;
-              delSt.textContent =
-                "Could not reach the server. Check your connection.";
-            });
-        }
-        $("delForm").addEventListener("submit", function (e) {
-          e.preventDefault();
-          if (!sb || !user) return;
-          if ($("delConfirm").value.trim() !== "DELETE") {
-            delSt.textContent = "Type DELETE to confirm.";
-            return;
-          }
-          if (provider() !== "email") {
-            sb.auth.getSession().then(function (r) {
-              if (r.data.session) doDelete(r.data.session);
-            });
-            return;
-          }
-          var pw = $("delPw").value;
-          if (!pw) {
-            delSt.textContent = "Enter your password.";
-            return;
-          }
-          delSt.textContent = "Verifying ...";
-          sb.auth
-            .signInWithPassword({ email: user.email, password: pw })
-            .then(function (r) {
-              if (r.error || !r.data.session) {
-                delSt.textContent = "The password is incorrect.";
-                return;
-              }
-              doDelete(r.data.session);
-            })
-            .catch(function () {
-              delSt.textContent =
-                "Could not reach the server. Check your connection.";
-            });
         });
         function urlError() {
           var q = new URLSearchParams(location.search),
@@ -1875,28 +1348,23 @@ checking mail filtering ... <span class="ok">ok</span></pre>
             showVerify("", "expired");
           else openLogin("Sign-in was cancelled or denied.");
         }
+        if (location.hash === "#deleted") {
+          history.replaceState(null, "", location.pathname);
+          flash("Your account was deleted permanently.");
+        }
         if (sb) {
           urlError();
           sb.auth.getSession().then(function (r) {
             setUser(r.data.session && r.data.session.user);
-            var fl = null;
-            try {
-              fl = sessionStorage.getItem("sw-del");
-              sessionStorage.removeItem("sw-del");
-            } catch (e) {}
-            if (fl && r.data.session) setTimeout(openDelete, 300);
+            // Coming back from the confirmation email or an OAuth provider:
+            // go straight to the dashboard.
+            if (fromAuth && A.isVerified(user)) toDash();
+            else if (!user && location.hash === "#login") openLogin();
           });
-
-=======
-        if (sb) {
-          sb.auth.getSession().then(function (r) {
-            setUser(r.data.session && r.data.session.user);
-          });
->>>>>>> 6f11951e3ab2eef907a3d8ac76f84a6ed8ce081c
           sb.auth.onAuthStateChange(function (_e, session) {
             setUser(session && session.user);
           });
-        }
+        } else if (location.hash === "#login") openLogin();
       })();
     </script>
   </body>
